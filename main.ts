@@ -28,7 +28,7 @@ const entry = [
   "- #SPILL! / #REF!: clear F2:G500.",
   "- \"All paid\" but rows expected: IFERROR hides any error, e.g. a size mismatch; A2:A500, A2:B500 same height.",
   "- Blank rows: skipped by (A2:A500<>\"\").",
-  "- #NAME?: Excel 2019 lacks FILTER; non-English Excel translates names and uses ;",
+  "- #NAME?: Excel 2019 lacks FILTER; non-English Excel translates names; \";\" locales swap \",\" for \";\".",
 ].join("\n");
 
 if (entry.length > CAP) throw new Error(`entry is ${entry.length} chars, cap ${CAP}`);
