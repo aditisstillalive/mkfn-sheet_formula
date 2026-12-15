@@ -23,13 +23,12 @@ const entry = [
   "1004  | 75    |        ||",
   "",
   "ERROR CHECKLIST",
-  "- Paid ID stored as text or with spaces: TRIM(...&\"\") already matches it.",
-  "- Bank export still unmatched (non-breaking space): put SUBSTITUTE(D2:D500,CHAR(160),\"\") where D2:D500 is.",
-  "- #SPILL!: clear F2:G500.",
-  "- \"All paid\" but rows expected: IFERROR hides a size error; A2:A500 and A2:B500 must end on one row.",
+  "- ID as text or with spaces: TRIM(...&\"\") already matches it.",
+  "- Bank IDs still unmatched (CHAR(160) space): use TRIM(SUBSTITUTE(D2:D500,CHAR(160),\"\")&\"\").",
+  "- #SPILL! / #REF!: clear F2:G500.",
+  "- \"All paid\" but rows expected: IFERROR hides any error, e.g. a size mismatch; A2:A500, A2:B500 same height.",
   "- Blank rows: skipped by (A2:A500<>\"\").",
-  "- #NAME? in Excel 2019: FILTER needs 365/2021.",
-  "- ; locale: swap , for ;",
+  "- #NAME?: Excel 2019 lacks FILTER; non-English Excel translates names and uses ;",
 ].join("\n");
 
 if (entry.length > CAP) throw new Error(`entry is ${entry.length} chars, cap ${CAP}`);
